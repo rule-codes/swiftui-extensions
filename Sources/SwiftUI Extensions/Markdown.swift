@@ -19,8 +19,10 @@
                 ForEach(blocks) { block in
                     switch (block.header, block.ordinal) {
                     case (let level?, _): Text(block.text).font(level == 1 ? .title.bold() : .title2.bold()).padding(.top, level == 1 ? 0 : 10)
+
                     case (_, let ordinal?):
                         Numbered("\(ordinal)") { Text(block.text) }
+
                     case (nil, nil): Text(block.text)
                     }
                 }

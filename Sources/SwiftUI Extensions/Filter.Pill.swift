@@ -12,8 +12,6 @@
                 self.summary = summary
                 self.action = action
             }
-
-            public static let source = "filter.options"
         }
     }
 
@@ -32,6 +30,11 @@
                 .lineLimit(1)
             }
         }
+    }
+
+    extension Filter.Pill {
+
+        public static let source = "filter.options"
     }
 
 #endif

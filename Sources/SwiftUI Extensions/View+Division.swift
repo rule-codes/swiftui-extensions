@@ -14,6 +14,9 @@
     private struct Observing: ViewModifier {
         var simulated: Bool
         @State private var division: Division?
+    }
+
+    extension Observing {
 
         func body(content: Content) -> some View {
             content

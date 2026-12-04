@@ -12,12 +12,6 @@
         let otherwise: PresentationDetent
         let pinned: Bool
         @State private var stand = Stand.smaller
-
-        func body(content: Content) -> some View {
-            content
-                .presentationDetents(pinned && stand == .smaller ? [smaller] : [smaller, .large], selection: $stand[dynamicMember: \.[smaller]])
-                .presentationBackgroundInteraction(.enabled(upThrough: smaller))
-        }
     }
 
     extension RestingDetents {
@@ -26,6 +20,18 @@
 
     private enum Stand: Hashable {
         case smaller, large
+    }
+
+    extension RestingDetents {
+
+        func body(content: Content) -> some View {
+            content
+                .presentationDetents(pinned && stand == .smaller ? [smaller] : [smaller, .large], selection: $stand[dynamicMember: \.[smaller]])
+                .presentationBackgroundInteraction(.enabled(upThrough: smaller))
+        }
+    }
+
+    extension Stand {
 
         subscript(smaller: PresentationDetent) -> PresentationDetent {
             get { self == .large ? .large : smaller }

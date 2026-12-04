@@ -27,6 +27,7 @@
                 switch pages.last {
                 case let last? where last.height + spacing + heights[index] <= height:
                     pages[pages.endIndex - 1] = (last.indices + [index], last.height + spacing + heights[index])
+
                 default:
                     pages.append(([index], heights[index]))
                 }
