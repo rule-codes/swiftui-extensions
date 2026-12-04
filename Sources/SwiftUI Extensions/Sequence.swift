@@ -3,11 +3,8 @@
     public import Foundation
     import CoreGraphics
 
-    extension CGSize {
-        public static let a4 = CGSize(width: 595, height: 842)
-    }
-
     extension Sequence {
+        @MainActor
         public func pdf<Block: View>(
             page: CGSize = .a4,
             margin: CGFloat = 56,

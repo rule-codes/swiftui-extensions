@@ -6,7 +6,12 @@
         private let blocks: [Block]
 
         public init(_ markdown: String) {
-            let document = (try? AttributedString(markdown: markdown, options: .init(interpretedSyntax: .full))) ?? AttributedString(markdown)
+            let document: AttributedString
+            do {
+                document = try AttributedString(markdown: markdown, options: .init(interpretedSyntax: .full))
+            } catch {
+                document = AttributedString(markdown)
+            }
             blocks = document.runs[\.presentationIntent].enumerated().map { offset, run in
                 Block(id: offset, kinds: run.0?.components.map(\.kind) ?? [], text: AttributedString(document[run.1]))
             }
@@ -31,14 +36,16 @@
             .textSelection(.enabled)
         }
 
-        private struct Block: Identifiable {
+        fileprivate struct Block: Identifiable {
             let id: Int
             let kinds: [PresentationIntent.Kind]
             let text: AttributedString
-
-            var header: Int? { kinds.lazy.compactMap { if case .header(let level) = $0 { level } else { nil } }.first }
-            var ordinal: Int? { kinds.lazy.compactMap { if case .listItem(let ordinal) = $0 { ordinal } else { nil } }.first }
         }
+    }
+
+    extension Markdown.Block {
+        var header: Int? { kinds.lazy.compactMap { if case .header(let level) = $0 { level } else { nil } }.first }
+        var ordinal: Int? { kinds.lazy.compactMap { if case .listItem(let ordinal) = $0 { ordinal } else { nil } }.first }
     }
 
 #endif

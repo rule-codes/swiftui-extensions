@@ -5,7 +5,7 @@
     public import SwiftUI
     import UniformTypeIdentifiers
 
-    public struct Emblem: Transferable {
+    public struct Emblem: Transferable, Sendable {
         private let systemName: String
         private let tint: Color
         private let size: CGFloat
@@ -22,7 +22,7 @@
             DataRepresentation(exportedContentType: .png) { (emblem: Emblem) in try await emblem.png() }
         }
 
-        @MainActor private func png() throws -> Data {
+        @MainActor private func png() throws(CocoaError) -> Data {
             let renderer = ImageRenderer(
                 content: Image(systemName: systemName)
                     .font(.system(size: size * 0.53))

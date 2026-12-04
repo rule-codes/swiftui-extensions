@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "SwiftUI Extensions", targets: ["SwiftUI Extensions"])
     ],
     targets: [
-        .target(name: "SwiftUI Extensions", swiftSettings: [.defaultIsolation(MainActor.self)]),
+        .target(name: "SwiftUI Extensions"),
         .testTarget(name: "SwiftUI Extensions Tests", dependencies: [.target(name: "SwiftUI Extensions")], swiftSettings: [.defaultIsolation(MainActor.self)]),
     ],
     swiftLanguageModes: [.v6]
