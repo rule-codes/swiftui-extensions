@@ -2,40 +2,43 @@
     public import SwiftUI
 
     extension View {
-        public func presentationDetents(resting: CGFloat?, otherwise: PresentationDetent = .medium, pinned: Bool = false) -> some View {
-            modifier(RestingDetents(resting: resting, otherwise: otherwise, pinned: pinned))
+        /// Offers the resting height and the expanded detent; with no expanded detent the sheet stays at rest.
+        public func detents(resting: CGFloat?, otherwise: PresentationDetent = .medium, expanded: PresentationDetent? = .large) -> some View {
+            modifier(RestingDetents(resting: resting, otherwise: otherwise, expanded: expanded))
         }
     }
 
     private struct RestingDetents: ViewModifier {
         let resting: CGFloat?
         let otherwise: PresentationDetent
-        let pinned: Bool
+        let expanded: PresentationDetent?
         @State private var stand = Stand.smaller
     }
 
     extension RestingDetents {
         private var smaller: PresentationDetent { resting.map { .height($0.rounded(.up)) } ?? otherwise }
+
+        private var detents: Set<PresentationDetent> { Set([smaller] + (expanded.map { [$0] } ?? [])) }
     }
 
     private enum Stand: Hashable {
-        case smaller, large
+        case smaller, expanded
     }
 
     extension RestingDetents {
 
         func body(content: Content) -> some View {
             content
-                .presentationDetents(pinned && stand == .smaller ? [smaller] : [smaller, .large], selection: $stand[dynamicMember: \.[smaller]])
+                .presentationDetents(detents, selection: $stand[dynamicMember: \.[smaller, expanded ?? smaller]])
                 .presentationBackgroundInteraction(.enabled(upThrough: smaller))
         }
     }
 
     extension Stand {
 
-        subscript(smaller: PresentationDetent) -> PresentationDetent {
-            get { self == .large ? .large : smaller }
-            set { self = newValue == .large ? .large : .smaller }
+        subscript(smaller: PresentationDetent, expanded: PresentationDetent) -> PresentationDetent {
+            get { self == .expanded ? expanded : smaller }
+            set { self = newValue == expanded && newValue != smaller ? .expanded : .smaller }
         }
     }
 

@@ -12,11 +12,23 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "SwiftUI Extensions", targets: ["SwiftUI Extensions"])
+        .library(name: "SwiftUI Extensions", targets: ["SwiftUI Extensions"]),
+        .library(name: "SwiftUI Extensions Core Graphics", targets: ["SwiftUI Extensions Core Graphics"]),
+        .library(name: "SwiftUI Extensions Foundation Integration", targets: ["SwiftUI Extensions Foundation Integration"]),
     ],
     targets: [
         .target(name: "SwiftUI Extensions"),
-        .testTarget(name: "SwiftUI Extensions Tests", dependencies: [.target(name: "SwiftUI Extensions")], swiftSettings: [.defaultIsolation(MainActor.self)]),
+        .target(name: "SwiftUI Extensions Core Graphics", dependencies: [.target(name: "SwiftUI Extensions")]),
+        .target(name: "SwiftUI Extensions Foundation Integration", dependencies: [.target(name: "SwiftUI Extensions")]),
+        .testTarget(
+            name: "SwiftUI Extensions Tests",
+            dependencies: [
+                .target(name: "SwiftUI Extensions"),
+                .target(name: "SwiftUI Extensions Core Graphics"),
+                .target(name: "SwiftUI Extensions Foundation Integration"),
+            ],
+            swiftSettings: [.defaultIsolation(MainActor.self)]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

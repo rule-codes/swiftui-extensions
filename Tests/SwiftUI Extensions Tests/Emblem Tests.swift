@@ -1,6 +1,7 @@
 #if canImport(SwiftUI)
     import CoreTransferable
     import Foundation
+    import SwiftUI
     import SwiftUI_Extensions
     import Testing
     import UniformTypeIdentifiers
@@ -10,7 +11,7 @@
     extension `Emblem Tests` {
         @Suite struct `An emblem` {
             @Test func `exports its symbol as a PNG image`() async throws {
-                let png = try await Emblem(systemName: "building.2").exported(as: .png)
+                let png = try await Image(emblem: "building.2").exported(as: .png)
                 #expect(png.starts(with: [0x89, 0x50, 0x4E, 0x47]))
             }
         }
