@@ -2,7 +2,7 @@
     public import SwiftUI
 
     extension View {
-        /// Offers the resting height and the expanded detent; with no expanded detent the sheet stays at rest.
+        /// Offers the resting height and the expanded detent; with no expanded detent the sheet stays where it is.
         public func detents(resting: CGFloat?, otherwise: PresentationDetent = .medium, expanded: PresentationDetent? = .large) -> some View {
             modifier(RestingDetents(resting: resting, otherwise: otherwise, expanded: expanded))
         }
@@ -18,27 +18,33 @@
     extension RestingDetents {
         private var smaller: PresentationDetent { resting.map { .height($0.rounded(.up)) } ?? otherwise }
 
-        private var detents: Set<PresentationDetent> { Set([smaller] + (expanded.map { [$0] } ?? [])) }
+        private var detents: Set<PresentationDetent> {
+            var detents: Set = [smaller]
+            if let expanded { detents.insert(expanded) }
+            if case .expanded(let current) = stand { detents.insert(current) }
+            return detents
+        }
     }
 
     private enum Stand: Hashable {
-        case smaller, expanded
+        case smaller
+        case expanded(PresentationDetent)
     }
 
     extension RestingDetents {
 
         func body(content: Content) -> some View {
             content
-                .presentationDetents(detents, selection: $stand[dynamicMember: \.[smaller, expanded ?? smaller]])
+                .presentationDetents(detents, selection: $stand[dynamicMember: \.[smaller]])
                 .presentationBackgroundInteraction(.enabled(upThrough: smaller))
         }
     }
 
     extension Stand {
 
-        subscript(smaller: PresentationDetent, expanded: PresentationDetent) -> PresentationDetent {
-            get { self == .expanded ? expanded : smaller }
-            set { self = newValue == expanded && newValue != smaller ? .expanded : .smaller }
+        subscript(smaller: PresentationDetent) -> PresentationDetent {
+            get { if case .expanded(let current) = self { current } else { smaller } }
+            set { self = newValue == smaller ? .smaller : .expanded(newValue) }
         }
     }
 
