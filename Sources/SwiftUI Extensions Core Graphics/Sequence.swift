@@ -4,9 +4,6 @@
     public import SwiftUI_Extensions
 
     extension Sequence {
-        /// The bytes of a PDF document whose pages hold the elements' blocks in order, none split across pages.
-        ///
-        /// Each block is rendered once: its renderer gives its height, which decides its page, and then draws it there.
         @MainActor
         public func pdf<Block: View>(
             page: CGSize = .a4,

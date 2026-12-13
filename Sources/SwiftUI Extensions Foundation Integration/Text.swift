@@ -4,7 +4,6 @@
     import SwiftUI_Extensions
 
     extension Text {
-        /// Read-only Markdown: headers as titles, list items numbered, every other block as text, all selectable.
         @MainActor
         public static func markdown(_ source: String) -> some View {
             let document: AttributedString

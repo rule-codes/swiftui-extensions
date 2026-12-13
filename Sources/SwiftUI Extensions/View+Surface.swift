@@ -2,7 +2,6 @@
     public import SwiftUI
 
     extension View {
-        /// Puts the view on the given glass, in the given shape.
         public func surface<S: Shape>(in shape: S, glass: Glass = .regular) -> some View {
             modifier(Surface(shape: shape, glass: glass))
         }

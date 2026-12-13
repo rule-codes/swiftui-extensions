@@ -2,7 +2,6 @@
     public import SwiftUI
 
     extension Image {
-        /// An emblem: the white symbol on a rounded square of the tint, rendered at three times its point size.
         @MainActor
         public init(emblem systemName: String, tint: Color = .accentColor, size: CGFloat = 120) {
             let renderer = ImageRenderer(

@@ -2,7 +2,6 @@
     public import SwiftUI
 
     extension View {
-        /// Offers the resting height and the expanded detent; with no expanded detent the sheet stays where it is.
         public func detents(resting: CGFloat?, otherwise: PresentationDetent = .medium, expanded: PresentationDetent? = .large) -> some View {
             modifier(RestingDetents(resting: resting, otherwise: otherwise, expanded: expanded))
         }

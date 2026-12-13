@@ -2,13 +2,10 @@
     public import SwiftUI
 
     extension EnvironmentValues {
-        /// The band of the window, in global coordinates, that content keeps clear of, such as a display fold.
         @Entry public var division: CGRect?
     }
 
     extension View {
-        /// Provides a simulated division of the given width for the frame this is applied to, or no division when
-        /// the width is nil. The default simulates one of 40 points when the app was launched with `-folded`.
         public func division(simulated width: CGFloat? = CommandLine.arguments.contains("-folded") ? 40 : nil) -> some View {
             modifier(Observing(width: width))
         }

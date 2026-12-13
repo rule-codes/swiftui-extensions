@@ -2,7 +2,6 @@
     public import SwiftUI
 
     extension View {
-        /// Puts the ordinal, followed by a period, before the view on its first text baseline.
         public func numbered(_ ordinal: String) -> some View {
             modifier(Numbered(ordinal: ordinal))
         }

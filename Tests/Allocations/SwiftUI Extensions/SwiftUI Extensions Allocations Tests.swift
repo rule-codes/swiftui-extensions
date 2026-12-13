@@ -4,10 +4,6 @@
     import SwiftUI_Extensions
     import Testing
 
-    /// A call that returns a view only builds a value of nested structs; SwiftUI allocates when it renders the
-    /// value, which is not part of the call, so each such call is held to 0. `Image(emblem:)` renders the emblem
-    /// with SwiftUI's ImageRenderer during the call: those allocations are made inside SwiftUI, which the call
-    /// exists to drive, so it is held to a round ceiling of 1,000 (194 measured on macOS 27.2).
     extension Allocations {
         @Test @MainActor
         func `CGRect.division(width:)`() {
@@ -77,6 +73,7 @@
 
         @Test @MainActor
         func `Image.init(emblem:tint:size:)`() {
+            // CEILING: SwiftUI's ImageRenderer allocates inside the call it drives; a round 1,000 (194 measured on macOS 27.2).
             Self.record("Image.init(emblem:tint:size:)", expected: 1_000) {
                 Benchmark.consume(Image(emblem: "star", tint: .blue, size: 120))
             }
