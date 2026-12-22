@@ -1,13 +1,28 @@
 # swiftui-extensions
 
-Use this package in a SwiftUI app that needs one of a few small pieces of view behaviour: a sheet that rests at a measured height (`detents(resting:otherwise:expanded:)`), content that stays clear of a display fold (the environment's `division`, set with `division(simulated:)` or `division(_:)` and avoided with `displaced(toward:)`), a glass surface (`surface(in:glass:)`), a filter toggle and its summary (`filter(isOn:options:)` and `filter(summary:action:)` on `Text`), an ordinal before a view (`numbered(_:)`), or an app-icon style emblem to share as a PNG (`Image(emblem:tint:size:)`). Two more targets each hold what needs one more framework: `SwiftUI Extensions Foundation Integration` has read-only Markdown text (`Text.markdown(_:)`), and `SwiftUI Extensions Core Graphics` makes a paged PDF from SwiftUI views (`pdf(page:margin:spacing:block:)` on any `Sequence`). To build a PDF from HTML or Markdown authored in a Swift DSL instead of from SwiftUI views, use pdf; for declarative PDF views without SwiftUI, use pdf-render.
+Use this package in a SwiftUI app that needs one of a few small pieces of view behaviour: a sheet that rests at a measured height (detents(resting:otherwise:expanded:)), content that stays clear of a display fold (the environment's division, set with division(simulated:) or division(_:) and avoided with displaced(toward:)), a glass...
 
-## Laws
+Class: extensions.
 
-- `pdf(page:margin:spacing:block:)` returns the bytes of a PDF document. It measures each element's block at the page width minus both margins, then packs blocks onto pages in sequence order: a block joins the current page if it fits under the page height minus both margins, counting `spacing`, and otherwise starts a new page. A block is never split across pages. A block taller than the page gets a page of its own and is cut off at the page edge. An empty sequence produces one blank page.
-- `division(width:)` on a `CGRect` gives a band of the given width through the centre of the frame, running along the longer side: a vertical band when the frame is at least as wide as it is tall (a square counts as wide), a horizontal band otherwise. A width of zero gives a line.
-- `division(simulated:)` provides a simulated division of the given width for the frame it is applied to, recomputed whenever that frame changes, in global coordinates; by default one of 40 points when the app was launched with `-folded`. With a nil width it provides no division; it never reads a real hardware fold. The environment's `division` is nil unless one of these modifiers sets it.
-- `displaced(toward:)` adds padding only while the view's global frame intersects the division. A division wider than it is tall is horizontal and pushes the content down below the band, whatever the edge. Any other division is vertical and pushes the content past the band toward the given edge: `.trailing` adds leading padding, `.leading` adds trailing padding.
-- `detents(resting:otherwise:expanded:)` offers the resting height, rounded up to a whole point, and the expanded detent, `.large` by default; with a nil height the `otherwise` detent takes the resting height's place. Views behind the sheet stay interactive up to the resting detent. With no expanded detent the sheet offers only the resting detent while it rests there, so the user cannot drag it larger; a sheet that is already expanded keeps its detent until the user brings it down.
-- `Text.markdown(_:)` reads the full Markdown syntax and, if that fails to parse, shows the source as plain text. Level 1 headers render as a bold title, all deeper header levels as one bold smaller title; every list item, ordered or not, is shown with its ordinal through `numbered(_:)`; every other block is plain text with its inline styling. All text is selectable.
-- `Image(emblem:tint:size:)` is the white symbol on a rounded square of its tint, rendered at three times its point size; as an `Image` it exports as a PNG.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/swiftui-extensions", branch: "main")`
+- `.product(name: "SwiftUI Extensions", package: "swiftui-extensions")`
+- `.product(name: "SwiftUI Extensions Core Graphics", package: "swiftui-extensions")`
+- `.product(name: "SwiftUI Extensions Foundation Integration", package: "swiftui-extensions")`
+
+## Products
+
+- `SwiftUI Extensions` (library)
+- `SwiftUI Extensions Core Graphics` (library)
+- `SwiftUI Extensions Foundation Integration` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
