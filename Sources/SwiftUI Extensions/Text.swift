@@ -20,18 +20,37 @@
     }
 
     extension FilterToggle {
-        var body: some View {
-            Toggle(isOn: isOn) {
-                Label {
-                    title
-                } icon: {
-                    Image(systemName: "line.3.horizontal.decrease")
+        #if os(macOS)
+            var body: some View {
+                Menu {
+                    options
+                } label: {
+                    Label {
+                        title
+                    } icon: {
+                        Image(systemName: isOn.wrappedValue ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")
+                    }
+                    .labelStyle(.iconOnly)
+                } primaryAction: {
+                    isOn.wrappedValue.toggle()
                 }
-                .labelStyle(.iconOnly)
+                .menuIndicator(.hidden)
+                .accessibilityAddTraits(isOn.wrappedValue ? [.isToggle, .isSelected] : .isToggle)
             }
-            .toggleStyle(.button)
-            .contextMenu { options }
-        }
+        #else
+            var body: some View {
+                Toggle(isOn: isOn) {
+                    Label {
+                        title
+                    } icon: {
+                        Image(systemName: "line.3.horizontal.decrease")
+                    }
+                    .labelStyle(.iconOnly)
+                }
+                .toggleStyle(.button)
+                .contextMenu { options }
+            }
+        #endif
     }
 
     private struct FilterButton: View {
