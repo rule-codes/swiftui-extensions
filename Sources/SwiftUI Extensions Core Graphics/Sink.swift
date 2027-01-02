@@ -1,6 +1,8 @@
 #if canImport(SwiftUI)
+    internal import Byte
+
     final class Sink {
-        var bytes: [UInt8] = []
+        var bytes: [Byte] = []
     }
 
 #endif

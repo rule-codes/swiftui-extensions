@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+    public import Byte
     import CoreGraphics
     public import SwiftUI
     public import SwiftUI_Extensions
@@ -10,7 +11,7 @@
             margin: CGFloat = 56,
             spacing: CGFloat = 12,
             @ViewBuilder block: @escaping (Element) -> Block
-        ) -> [UInt8] {
+        ) -> [Byte] {
             let width = page.width - 2 * margin
             let height = page.height - 2 * margin
             let sink = Sink()
@@ -18,7 +19,7 @@
                 putBytes: { info, buffer, count in
                     guard let info = unsafe info else { return 0 }
                     let sink = unsafe Unmanaged<Sink>.fromOpaque(info).takeUnretainedValue()
-                    unsafe sink.bytes.append(contentsOf: UnsafeRawBufferPointer(start: buffer, count: count))
+                    unsafe UnsafeRawBufferPointer(start: buffer, count: count).withMemoryRebound(to: Byte.self) { unsafe sink.bytes.append(contentsOf: $0) }
                     return count
                 },
                 releaseConsumer: nil

@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+    import Byte
     import SwiftUI_Extensions
     import SwiftUI_Extensions_Core_Graphics
     import Foundation
@@ -36,17 +37,17 @@
     extension `Boundary Tests` {
         @Suite struct `Paged PDF boundaries` {
             @Test func `no blocks render one blank page`() throws {
-                let document = try #require(PDFDocument(data: Data([String]().pdf { Text(verbatim: $0) })))
+                let document = try #require(PDFDocument(data: Data([String]().pdf { Text(verbatim: $0) }.map(\.bitPattern))))
                 #expect(document.pageCount == 1)
             }
 
             @Test func `one block renders one page`() throws {
-                let document = try #require(PDFDocument(data: Data(["Memo"].pdf { Text(verbatim: $0) })))
+                let document = try #require(PDFDocument(data: Data(["Memo"].pdf { Text(verbatim: $0) }.map(\.bitPattern))))
                 #expect(document.pageCount == 1)
             }
 
             @Test func `a block taller than the page gets a page of its own`() throws {
-                let document = try #require(PDFDocument(data: Data([10, 2000, 10].pdf { Color.clear.frame(height: CGFloat($0)) })))
+                let document = try #require(PDFDocument(data: Data([10, 2000, 10].pdf { Color.clear.frame(height: CGFloat($0)) }.map(\.bitPattern))))
                 #expect(document.pageCount == 3)
             }
         }

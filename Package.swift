@@ -16,10 +16,10 @@ let package = Package(
         .library(name: "SwiftUI Extensions Core Graphics", targets: ["SwiftUI Extensions Core Graphics"]),
         .library(name: "SwiftUI Extensions Foundation Integration", targets: ["SwiftUI Extensions Foundation Integration"]),
     ],
-    dependencies: [.package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main")],
+    dependencies: [.package(url: "https://github.com/rule-codes/byte", branch: "main"), .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main")],
     targets: [
         .target(name: "SwiftUI Extensions"),
-        .target(name: "SwiftUI Extensions Core Graphics", dependencies: [.target(name: "SwiftUI Extensions")]),
+        .target(name: "SwiftUI Extensions Core Graphics", dependencies: [.target(name: "SwiftUI Extensions"), .product(name: "Byte", package: "byte")]),
         .target(name: "SwiftUI Extensions Foundation Integration", dependencies: [.target(name: "SwiftUI Extensions")]),
         .testTarget(
             name: "SwiftUI Extensions Tests",
@@ -27,6 +27,7 @@ let package = Package(
                 .target(name: "SwiftUI Extensions"),
                 .target(name: "SwiftUI Extensions Core Graphics"),
                 .target(name: "SwiftUI Extensions Foundation Integration"),
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             swiftSettings: [.defaultIsolation(MainActor.self)]
